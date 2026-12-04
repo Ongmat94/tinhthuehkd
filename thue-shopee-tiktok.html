@@ -24,47 +24,85 @@
   <meta property="og:description" content="Ước tính nhanh thuế GTGT, TNCN khi bán hàng trên sàn TMĐT theo Nghị định 141/2026/NĐ-CP và Nghị định 252/2026/NĐ-CP." />
 
   <style>
-    :root { --primary: #ee4d2d; --bg: #f5f7fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; }
-    .container { max-width: 720px; margin: 0 auto; }
-    .nav-back { display: inline-block; margin-bottom: 12px; color: #2563eb; text-decoration: none; font-weight: 500; font-size: 14px; }
-    .nav-back:hover { text-decoration: underline; }
-    .card { background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    h1 { font-size: 24px; margin: 0 0 8px; color: #111827; }
-    .subtitle { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    :root {
+      --navy-950: #0b132b; --navy-900: #0f172a; --navy-800: #1e293b; --navy-700: #334155;
+      --blue-700: #1d4ed8; --blue-600: #2563eb; --blue-100: #dbeafe; --blue-50: #eff6ff;
+      --emerald-700: #047857; --emerald-600: #059669; --emerald-100: #d1fae5; --emerald-50: #ecfdf5;
+      --rose-700: #be123c; --rose-100: #ffe4e6;
+      --slate-600: #475569; --slate-500: #64748b; --slate-400: #94a3b8; --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --slate-50: #f8fafc; --white: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--slate-50); color: var(--navy-800); line-height: 1.6; }
+    a { color: var(--blue-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3, p, ul { margin: 0; }
+    .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header { background: linear-gradient(135deg, var(--navy-950) 0%, #172554 55%, #1e3a8a 100%); color: var(--white); padding: 24px 0 44px; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #93c5fd; margin-bottom: 12px; }
+    .nav-back:hover { color: var(--white); text-decoration: none; }
+    .site-header h1 { font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+    .site-header h1 span { color: #34d399; white-space: nowrap; }
+    .site-header p { margin-top: 8px; color: var(--slate-300); font-size: 14px; max-width: 680px; }
+
+    .main-content { margin-top: -24px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--white); border-radius: 16px; border: 1px solid var(--slate-200); box-shadow: 0 1px 3px rgba(15,23,42,0.06); padding: 20px; }
+    .card-title { font-size: 16.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 14px; }
+    .hint-text { font-size: 13px; color: var(--slate-500); margin-top: 4px; }
+
     .form-group { margin-bottom: 16px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-    select, input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; }
-    input:focus, select:focus { outline: none; border-color: var(--primary); }
-    .row { display: flex; gap: 12px; }
-    .row > div { flex: 1; }
-    .btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    .btn:hover { opacity: 0.92; }
-    .result-box { display: none; margin-top: 20px; padding: 18px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; }
-    .res-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #fdba74; font-size: 15px; }
-    .res-item:last-of-type { border-bottom: none; font-weight: 700; font-size: 18px; color: #c2410c; }
-    .note-box { margin-top: 12px; padding: 10px 12px; background: #ffffff; border-left: 3px solid #ea580c; font-size: 13px; color: #374151; }
-    .badge { display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
-    .badge-free { background: #dcfce7; color: #166534; }
-    .badge-tax { background: #fee2e2; color: #991b1b; }
-    .cta-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 16px; text-align: center; }
-    .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-    .cta-btn { display: inline-block; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .cta-btn-alt { background: #ffffff; color: #0f766e; border: 1px solid #99f6e4; }
-    h2 { font-size: 18px; margin-top: 0; }
-    .faq-item { margin-bottom: 12px; font-size: 14px; }
-    .faq-item strong { display: block; color: #111827; }
+    label { display: block; font-size: 13.5px; font-weight: 600; color: var(--navy-700); margin-bottom: 6px; }
+    select, input { width: 100%; padding: 11px 12px; border: 1px solid var(--slate-300); border-radius: 8px; font-size: 15px; color: var(--navy-900); background: var(--white); outline: none; }
+    select:focus, input:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .row { grid-template-columns: 1fr; } }
+
+    .btn-primary { width: 100%; background: var(--blue-600); color: var(--white); border: none; padding: 13px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: var(--blue-700); }
+
+    .result-box { display: none; margin-top: 18px; padding: 16px; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; }
+    .badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+    .badge-free { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-tax { background: var(--rose-100); color: var(--rose-700); }
+    .res-item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--slate-200); font-size: 14.5px; }
+    .res-item:last-of-type { border-bottom: none; font-weight: 800; font-size: 17px; color: var(--navy-900); padding-top: 10px; }
+    .note-box { margin-top: 12px; padding: 12px; background: var(--blue-50); border-left: 3px solid var(--blue-600); border-radius: 6px; font-size: 13px; color: var(--navy-800); }
+
+    .faq-item { padding: 12px 0; border-bottom: 1px solid var(--slate-100); font-size: 14px; color: var(--slate-600); }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-item strong { display: block; color: var(--navy-900); margin-bottom: 4px; }
+
+    .legal-list { padding-left: 18px; font-size: 13.5px; color: var(--slate-600); display: flex; flex-direction: column; gap: 8px; }
+    .legal-list strong { color: var(--navy-900); }
+
+    .legal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 640px) { .legal-grid { grid-template-columns: 1fr 1fr; } }
+    .legal-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-decoration: none; }
+    .legal-card:hover { border-color: var(--blue-600); text-decoration: none; }
+    .legal-code { font-size: 14px; font-weight: 700; color: var(--navy-900); }
+    .legal-desc { font-size: 12.5px; color: var(--slate-600); }
+    .legal-link { font-size: 12.5px; font-weight: 700; color: var(--blue-600); }
+
+    .site-footer { background: var(--navy-950); color: var(--slate-300); padding: 28px 0; }
+    .disclaimer-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.65; }
+    .disclaimer-box strong { color: #34d399; }
+    .footer-bottom { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--slate-400); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="./" class="nav-back">← Quay lại Máy Tính Thuế Hộ Kinh Doanh 2026–2027</a>
+  <header class="site-header">
+    <div class="container">
+      <a href="./" class="nav-back">← Quay lại Máy Tính Thuế Hộ Kinh Doanh 2026–2027</a>
+      <h1>Tính Thuế Bán Hàng Shopee, TikTok Shop <span>2026</span></h1>
+      <p>Ước tính nhanh thuế GTGT &amp; TNCN theo tỷ lệ % trên doanh thu, cập nhật ngưỡng 1 tỷ đồng/năm và quy định sàn TMĐT khấu trừ thay.</p>
+    </div>
+  </header>
 
-    <div class="card">
-      <h1>Tính Thuế Bán Hàng Shopee, TikTok Shop 2026</h1>
-      <p class="subtitle">Ước tính nhanh thuế GTGT & TNCN theo tỷ lệ % trên doanh thu, cập nhật ngưỡng 1 tỷ đồng/năm và quy định sàn TMĐT khấu trừ thay.</p>
-
+  <main class="container main-content">
+    <section class="card">
+      <h2 class="card-title">Nhập thông tin doanh thu</h2>
       <div class="form-group">
         <label for="type">Nhóm ngành nghề kinh doanh</label>
         <select id="type">
@@ -87,28 +125,20 @@
         </div>
       </div>
 
-      <button class="btn" onclick="calcTax()">Tính thuế ngay</button>
+      <button class="btn-primary" onclick="calcTax()">Tính thuế ngay</button>
 
       <div id="result" class="result-box">
         <div id="statusBadge"></div>
-        <div class="res-item"><span>Doanh thu quy đổi 1 năm:</span><span id="yearlyRev">0 đ</span></div>
-        <div class="res-item"><span>Thuế GTGT (<span id="vatRate">1</span>%):</span><span id="vatVal">0 đ</span></div>
-        <div class="res-item"><span>Thuế TNCN (<span id="pitRate">0.5</span>%):</span><span id="pitVal">0 đ</span></div>
-        <div class="res-item"><span id="totalLabel">Tổng thuế ước tính:</span><span id="totalTax">0 đ</span></div>
+        <div class="res-item"><span>Doanh thu quy đổi 1 năm:</span><strong id="yearlyRev">0 đ</strong></div>
+        <div class="res-item"><span>Thuế GTGT (<span id="vatRate">1</span>%):</span><strong id="vatVal">0 đ</strong></div>
+        <div class="res-item"><span>Thuế TNCN (<span id="pitRate">0.5</span>%):</span><strong id="pitVal">0 đ</strong></div>
+        <div class="res-item"><span id="totalLabel">Tổng thuế ước tính:</span><span id="totalTax" style="color: var(--emerald-700);">0 đ</span></div>
         <div id="methodNote" class="note-box"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="card cta-box">
-      <strong>Bạn muốn so sánh phương pháp tính theo Lợi nhuận (Doanh thu − Chi phí)?</strong>
-      <div class="cta-links">
-        <a href="./" class="cta-btn">Mở Máy Tính Thuế HKD Đầy Đủ →</a>
-        <a href="thue-cho-thue-nha.html" class="cta-btn cta-btn-alt">🏠 Thuế Cho Thuê Nhà 2026 →</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Câu hỏi nhanh về thuế bán hàng Online 2026</h2>
+    <section class="card">
+      <h2 class="card-title">Câu hỏi nhanh về thuế bán hàng Online 2026</h2>
       <div class="faq-item">
         <strong>1. Doanh thu bao nhiêu thì phải nộp thuế?</strong>
         Theo Nghị định 141/2026/NĐ-CP (hiệu lực từ 01/01/2026), hộ, cá nhân kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT và thuế TNCN (chỉ thông báo doanh thu thực tế với cơ quan thuế).
@@ -121,20 +151,63 @@
         <strong>3. Khi nào được tính thuế TNCN theo lợi nhuận (có trừ chi phí)?</strong>
         Khi hộ, cá nhân kinh doanh tự kê khai/quyết toán: nếu doanh thu từ trên 1 tỷ đến 3 tỷ đồng/năm được lựa chọn tính thuế TNCN theo tỷ lệ % trên doanh thu hoặc theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý); nếu doanh thu trên 3 tỷ đồng/năm bắt buộc tính thuế TNCN theo thu nhập tính thuế. Riêng thuế GTGT luôn tính theo tỷ lệ % trên doanh thu.
       </div>
-    </div>
+    </section>
 
-    <div class="card" style="background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13px; color: #4b5563;">
-      <h2 style="font-size: 15px; color: #111827; margin-bottom: 10px;">Căn cứ pháp lý</h2>
-      <ul style="padding-left: 18px; margin: 0 0 12px;">
-        <li style="margin-bottom: 6px;"><strong>Nghị định 141/2026/NĐ-CP</strong> (ban hành ngày 29/04/2026, hiệu lực từ 01/01/2026, sửa đổi Nghị định 68/2026/NĐ-CP): Quy định ngưỡng doanh thu không phải nộp thuế GTGT, thuế TNCN và ngưỡng bắt buộc sử dụng hóa đơn điện tử là <strong>1 tỷ đồng/năm</strong>.</li>
-        <li style="margin-bottom: 6px;"><strong>Khoản 2 Điều 12 Luật Thuế giá trị gia tăng số 48/2024/QH15</strong> và <strong>Phụ lục I Thông tư 40/2021/TT-BTC</strong>: Quy định tỷ lệ % tính thuế GTGT và TNCN trên doanh thu theo nhóm ngành nghề (Phân phối, cung cấp hàng hóa: 1% GTGT, 0,5% TNCN; Dịch vụ, xây dựng không bao thầu nguyên vật liệu: 5% GTGT, 2% TNCN).</li>
-        <li style="margin-bottom: 6px;"><strong>Điều 43 và Điều 44 Nghị định 252/2026/NĐ-CP</strong> (ban hành ngày 30/06/2026, hiệu lực từ 01/07/2026, thay thế Nghị định 117/2025/NĐ-CP): Quy định sàn thương mại điện tử có chức năng đặt hàng trực tuyến và chức năng thanh toán thực hiện khấu trừ, nộp thuế thay thuế GTGT và thuế TNCN theo tỷ lệ % trên doanh thu của mỗi giao dịch.</li>
+    <section class="card">
+      <h2 class="card-title">Căn cứ pháp lý</h2>
+      <ul class="legal-list">
+        <li><strong>Nghị định 141/2026/NĐ-CP</strong> (sửa đổi Nghị định 68/2026/NĐ-CP): Quy định ngưỡng doanh thu không phải nộp thuế GTGT, thuế TNCN và ngưỡng bắt buộc sử dụng hóa đơn điện tử là 1 tỷ đồng/năm — <a href="https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm" target="_blank" rel="noopener noreferrer">Xem văn bản ↗</a></li>
+        <li><strong>Khoản 2 Điều 12 Luật Thuế GTGT số 48/2024/QH15</strong> và <strong>Phụ lục I Thông tư 40/2021/TT-BTC</strong>: Quy định tỷ lệ % tính thuế GTGT và TNCN trên doanh thu theo nhóm ngành nghề (Phân phối, cung cấp hàng hóa: 1% GTGT, 0,5% TNCN; Dịch vụ, xây dựng không bao thầu NVL: 5% GTGT, 2% TNCN).</li>
+        <li><strong>Điều 43 và Điều 44 Nghị định 252/2026/NĐ-CP</strong> (hiệu lực từ 01/07/2026, thay thế Nghị định 117/2025/NĐ-CP): Quy định sàn thương mại điện tử có chức năng đặt hàng trực tuyến và chức năng thanh toán thực hiện khấu trừ, nộp thuế thay thuế GTGT và thuế TNCN theo tỷ lệ % trên doanh thu của mỗi giao dịch.</li>
       </ul>
-      <div style="border-top: 1px solid #e5e7eb; padding-top: 10px; font-style: italic; color: #6b7280;">
-        <strong>Lưu ý:</strong> Công cụ chỉ mang tính chất ước tính tham khảo dựa trên các văn bản nêu trên. Người nộp thuế vui lòng đối chiếu trực tiếp với văn bản pháp luật hiện hành hoặc cơ quan thuế quản lý trực tiếp khi kê khai thực tế.
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Công cụ &amp; Hướng dẫn liên quan</h2>
+      <div class="legal-grid">
+        <a href="./" class="legal-card">
+          <div>
+            <div class="legal-code">Máy Tính Thuế HKD Đầy Đủ 2026–2027</div>
+            <div class="legal-desc">So sánh 2 phương án Doanh thu vs Lợi nhuận, hỗ trợ đa ngành nghề và giảm 30% TNCN.</div>
+          </div>
+          <span class="legal-link">Mở công cụ →</span>
+        </a>
+        <a href="thue-cho-thue-nha.html" class="legal-card">
+          <div>
+            <div class="legal-code">Tính Thuế Cho Thuê Nhà, Tài Sản</div>
+            <div class="legal-desc">Ước tính 5% GTGT và 5% TNCN theo doanh thu năm dương lịch và ngưỡng 1 tỷ đồng.</div>
+          </div>
+          <span class="legal-link">Mở công cụ →</span>
+        </a>
+        <a href="hoa-don-dien-tu-hkd-2026.html" class="legal-card">
+          <div>
+            <div class="legal-code">Quy định Hóa đơn điện tử HKD 2026</div>
+            <div class="legal-desc">Tra cứu ngưỡng doanh thu bắt buộc xuất HĐĐT và các trường hợp ngoại lệ.</div>
+          </div>
+          <span class="legal-link">Xem hướng dẫn →</span>
+        </a>
+        <a href="so-sanh-cach-tinh-thue-hkd-2026.html" class="legal-card">
+          <div>
+            <div class="legal-code">So sánh tính thuế Doanh thu vs Lợi nhuận</div>
+            <div class="legal-desc">Phân tích điều kiện lựa chọn phương pháp tính thuế TNCN năm 2026–2027.</div>
+          </div>
+          <span class="legal-link">Xem hướng dẫn →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>Miễn trừ trách nhiệm pháp lý:</strong> Công cụ chỉ mang tính chất ước tính tham khảo dựa trên các văn bản nêu trên. Người nộp thuế vui lòng đối chiếu trực tiếp với văn bản pháp luật hiện hành hoặc cơ quan thuế quản lý trực tiếp khi kê khai thực tế.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Máy Tính Thuế Hộ Kinh Doanh.</span>
+        <span>Tính toán trực tiếp trên trình duyệt — Không lưu trữ dữ liệu cá nhân.</span>
       </div>
     </div>
-  </div>
+  </footer>
 
   <script>
     const revInput = document.getElementById('revenue');
@@ -164,13 +237,13 @@
       const note = document.getElementById('methodNote');
 
       if (yearly <= 1000000000) {
-        badge.innerHTML = '<span class="badge badge-free">✓ Từ 1 tỷ/năm trở xuống — Không phải nộp thuế GTGT & TNCN</span>';
+        badge.innerHTML = '<span class="badge badge-free">Từ 1 tỷ/năm trở xuống — Không phải nộp thuế GTGT &amp; TNCN</span>';
         document.getElementById('vatVal').innerText = '0 đ';
         document.getElementById('pitVal').innerText = '0 đ';
         document.getElementById('totalTax').innerText = '0 đ';
-        note.innerHTML = 'Lưu ý: Theo Nghị định 141/2026/NĐ-CP, doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT, TNCN (chỉ thông báo doanh thu thực tế với cơ quan thuế). Trường hợp sàn TMĐT đã khấu trừ thuế theo giao dịch, người nộp thuế thực hiện thủ tục hoàn/quyết toán theo quy định.';
+        note.innerHTML = 'Theo Nghị định 141/2026/NĐ-CP, doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT, TNCN (chỉ thông báo doanh thu thực tế với cơ quan thuế). Trường hợp sàn TMĐT đã khấu trừ thuế theo giao dịch, người nộp thuế thực hiện thủ tục hoàn/quyết toán theo quy định.';
       } else {
-        badge.innerHTML = '<span class="badge badge-tax">! Vượt ngưỡng 1 tỷ/năm — Thuộc diện nộp thuế</span>';
+        badge.innerHTML = '<span class="badge badge-tax">Vượt ngưỡng 1 tỷ/năm — Thuộc diện nộp thuế</span>';
         const vat = raw * vatR;
         const pit = raw * pitR;
         document.getElementById('vatVal').innerText = fmt(vat);
@@ -178,9 +251,9 @@
         document.getElementById('totalTax').innerText = fmt(vat + pit);
 
         if (yearly <= 3000000000) {
-          note.innerHTML = '<strong>Phương pháp tính (Doanh thu trên 1 tỷ – 3 tỷ/năm):</strong> Số liệu trên tính theo tỷ lệ % trên doanh thu (áp dụng khi sàn khấu trừ thay). Khi tự kê khai, bạn được chọn tính thuế TNCN theo % doanh thu hoặc theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
+          note.innerHTML = '<strong>Doanh thu trên 1 tỷ – 3 tỷ/năm:</strong> Số liệu trên tính theo tỷ lệ % trên doanh thu (áp dụng khi sàn khấu trừ thay). Khi tự kê khai, bạn được chọn tính thuế TNCN theo % doanh thu hoặc theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
         } else {
-          note.innerHTML = '<strong>Phương pháp tính (Doanh thu trên 3 tỷ/năm):</strong> Số liệu trên là mức khấu trừ tạm tính theo tỷ lệ % trên doanh thu. Khi tự kê khai/quyết toán, doanh thu trên 3 tỷ/năm bắt buộc tính thuế TNCN theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
+          note.innerHTML = '<strong>Doanh thu trên 3 tỷ/năm:</strong> Số liệu trên là mức khấu trừ tạm tính theo tỷ lệ % trên doanh thu. Khi tự kê khai/quyết toán, doanh thu trên 3 tỷ/năm bắt buộc tính thuế TNCN theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
         }
       }
 
