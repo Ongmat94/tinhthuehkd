@@ -29,6 +29,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       {
+        "@context": "https://schema.org",
         "@type": "Question",
         "name": "Hộ kinh doanh doanh thu bao nhiêu thì bắt buộc dùng hóa đơn điện tử năm 2026?",
         "acceptedAnswer": {
@@ -49,67 +50,104 @@
   </script>
 
   <style>
-    :root { --primary: #1d4ed8; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; padding: 16px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    .nav-back { display: inline-block; margin-bottom: 14px; color: var(--primary); text-decoration: none; font-weight: 600; font-size: 14px; }
-    .nav-back:hover { text-decoration: underline; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-    h1 { font-size: 24px; line-height: 1.3; margin: 0 0 10px; color: #0f172a; }
-    .meta { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    h2 { font-size: 18px; color: #0f172a; margin: 22px 0 10px; }
-    p { margin: 0 0 12px; font-size: 15px; }
-    ul { padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
-    li { margin-bottom: 6px; }
-    .summary-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--primary); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
-    .summary-box strong { color: #1e3a8a; }
-    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-    th { background: #f1f5f9; color: #0f172a; }
-    .cta-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 18px; text-align: center; }
-    .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-    .cta-btn { display: inline-block; background: #059669; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .cta-btn-sec { background: #ffffff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .legal-box { background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13.5px; color: #475569; }
+    :root {
+      --navy-950: #0b132b; --navy-900: #0f172a; --navy-800: #1e293b; --navy-700: #334155;
+      --blue-700: #1d4ed8; --blue-600: #2563eb; --blue-100: #dbeafe; --blue-50: #eff6ff;
+      --emerald-700: #047857; --emerald-600: #059669;
+      --slate-600: #475569; --slate-500: #64748b; --slate-400: #94a3b8; --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --slate-50: #f8fafc; --white: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--slate-50); color: var(--navy-800); line-height: 1.65; }
+    a { color: var(--blue-600); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3, p, ul { margin: 0; }
+    .container { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header { background: linear-gradient(135deg, var(--navy-950) 0%, #172554 55%, #1e3a8a 100%); color: var(--white); padding: 24px 0 44px; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #93c5fd; margin-bottom: 12px; }
+    .nav-back:hover { color: var(--white); text-decoration: none; }
+    .site-header h1 { font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; }
+    .site-header h1 span { color: #34d399; white-space: nowrap; }
+    .site-header p { margin-top: 8px; color: var(--slate-300); font-size: 14px; max-width: 680px; }
+
+    .main-content { margin-top: -24px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--white); border-radius: 16px; border: 1px solid var(--slate-200); box-shadow: 0 1px 3px rgba(15,23,42,0.06); padding: 22px; }
+    .card-title { font-size: 16.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 14px; }
+
+    article h2 { font-size: 17.5px; font-weight: 700; color: var(--navy-900); margin: 22px 0 10px; }
+    article p { margin-bottom: 12px; font-size: 15px; color: var(--navy-800); }
+    article ul { padding-left: 20px; margin-bottom: 14px; font-size: 15px; }
+    article li { margin-bottom: 6px; }
+
+    .summary-box { background: var(--blue-50); border: 1px solid var(--blue-100); border-left: 4px solid var(--blue-600); border-radius: 10px; padding: 15px 16px; margin-bottom: 20px; font-size: 14.5px; }
+    .summary-box strong { color: var(--navy-900); }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; border: 1px solid var(--slate-200); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+    th, td { border-bottom: 1px solid var(--slate-200); padding: 11px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); color: var(--navy-700); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+
+    .legal-list { padding-left: 18px; font-size: 13.5px; color: var(--slate-600); display: flex; flex-direction: column; gap: 8px; }
+    .legal-list strong { color: var(--navy-900); }
+
+    .legal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 640px) { .legal-grid { grid-template-columns: 1fr 1fr; } }
+    .legal-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-decoration: none; }
+    .legal-card:hover { border-color: var(--blue-600); text-decoration: none; }
+    .legal-code { font-size: 14px; font-weight: 700; color: var(--navy-900); }
+    .legal-desc { font-size: 12.5px; color: var(--slate-600); }
+    .legal-link { font-size: 12.5px; font-weight: 700; color: var(--blue-600); }
+
+    .site-footer { background: var(--navy-950); color: var(--slate-300); padding: 28px 0; }
+    .disclaimer-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.65; }
+    .disclaimer-box strong { color: #34d399; }
+    .footer-bottom { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--slate-400); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="./" class="nav-back">← Quay lại Máy Tính Thuế Hộ Kinh Doanh 2026–2027</a>
+  <header class="site-header">
+    <div class="container">
+      <a href="./" class="nav-back">← Quay lại Máy Tính Thuế Hộ Kinh Doanh 2026–2027</a>
+      <h1>Hộ Kinh Doanh Doanh Thu Bao Nhiêu Phải Dùng Hóa Đơn Điện Tử <span>2026</span>?</h1>
+      <p>Cập nhật theo Nghị định 141/2026/NĐ-CP và Nghị định 68/2026/NĐ-CP.</p>
+    </div>
+  </header>
 
+  <main class="container main-content">
     <article class="card">
-      <h1>Hộ Kinh Doanh Doanh Thu Bao Nhiêu Phải Dùng Hóa Đơn Điện Tử Năm 2026?</h1>
-      <div class="meta">Cập nhật theo Nghị định 141/2026/NĐ-CP &amp; Nghị định 68/2026/NĐ-CP</div>
-
       <div class="summary-box">
-        <strong>Trả lời nhanh:</strong> Từ ngày 01/01/2026, theo <strong>Nghị định 141/2026/NĐ-CP</strong> (sửa đổi Nghị định 68/2026/NĐ-CP), hộ kinh doanh và cá nhân kinh doanh có tổng doanh thu hằng năm <strong>trên 1 tỷ đồng</strong> mới thuộc diện bắt buộc sử dụng hóa đơn điện tử. Trường hợp doanh thu <strong>từ 1 tỷ đồng/năm trở xuống</strong> không bắt buộc sử dụng hóa đơn điện tử.
+        <strong>Trả lời nhanh:</strong> Từ ngày 01/01/2026, theo <strong>Nghị định 141/2026/NĐ-CP</strong> (sửa đổi Nghị định 68/2026/NĐ-CP), hộ kinh doanh và cá nhân kinh doanh có tổng doanh thu hằng năm <strong>trên 1 tỷ đồng</strong> thuộc diện bắt buộc sử dụng hóa đơn điện tử. Trường hợp doanh thu <strong>từ 1 tỷ đồng/năm trở xuống</strong> không bắt buộc sử dụng hóa đơn điện tử.
       </div>
 
       <h2>1. Phân loại nghĩa vụ hóa đơn điện tử theo ngưỡng doanh thu 2026</h2>
       <p>Với việc bãi bỏ thuế khoán từ 01/01/2026 theo Nghị quyết 198/2025/QH15 và nâng ngưỡng doanh thu theo Nghị định 141/2026/NĐ-CP, nghĩa vụ sử dụng hóa đơn điện tử (HĐĐT) được xác định như sau:</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Mức doanh thu năm</th>
-            <th>Nghĩa vụ thuế GTGT &amp; TNCN</th>
-            <th>Nghĩa vụ Hóa đơn điện tử</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Từ 1 tỷ đồng trở xuống</strong></td>
-            <td>Không phải nộp thuế GTGT &amp; TNCN</td>
-            <td><strong>Không bắt buộc</strong> sử dụng HĐĐT</td>
-          </tr>
-          <tr>
-            <td><strong>Trên 1 tỷ đồng</strong></td>
-            <td>Thuộc diện nộp thuế GTGT &amp; TNCN</td>
-            <td><strong>Bắt buộc</strong> sử dụng HĐĐT (trừ ngoại lệ bên dưới)</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mức doanh thu năm</th>
+              <th>Nghĩa vụ thuế GTGT &amp; TNCN</th>
+              <th>Nghĩa vụ Hóa đơn điện tử</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Từ 1 tỷ đồng trở xuống</strong></td>
+              <td>Không phải nộp thuế GTGT &amp; TNCN</td>
+              <td><strong>Không bắt buộc</strong> sử dụng HĐĐT</td>
+            </tr>
+            <tr>
+              <td><strong>Trên 1 tỷ đồng</strong></td>
+              <td>Thuộc diện nộp thuế GTGT &amp; TNCN</td>
+              <td><strong>Bắt buộc</strong> sử dụng HĐĐT (trừ ngoại lệ bên dưới)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>2. Trường hợp ngoại lệ không bắt buộc hóa đơn điện tử</h2>
       <p>Theo Nghị định 68/2026/NĐ-CP và Nghị định 141/2026/NĐ-CP, cá nhân có hoạt động <strong>cho thuê bất động sản, tài sản</strong> (trừ dịch vụ lưu trú) thuộc diện ngoại lệ: <strong>không bắt buộc sử dụng hóa đơn điện tử</strong> cho riêng phần doanh thu cho thuê bất động sản, kể cả khi doanh thu vượt ngưỡng 1 tỷ đồng/năm.</p>
@@ -122,28 +160,61 @@
       </ul>
     </article>
 
-    <!-- Khung chuyển đổi sang công cụ tính thuế (sẵn sàng gắn thêm link Affiliate phần mềm HĐĐT) -->
-    <div class="card cta-box">
-      <strong>Kiểm tra ngay hộ kinh doanh của bạn có thuộc diện bắt buộc HĐĐT &amp; phải đóng bao nhiêu thuế?</strong>
-      <div class="cta-links">
-        <a href="./" class="cta-btn">Mở Máy Tính Thuế HKD 2026 →</a>
-        <a href="thue-shopee-tiktok.html" class="cta-btn cta-btn-sec">🛒 Tính Thuế Shopee/TikTok</a>
-        <a href="thue-cho-thue-nha.html" class="cta-btn cta-btn-sec">🏠 Tính Thuế Cho Thuê Nhà</a>
-      </div>
-    </div>
-
-    <div class="card legal-box">
-      <h2 style="font-size: 15px; margin-top: 0; color: #0f172a;">Căn cứ pháp lý &amp; Văn bản gốc</h2>
-      <ul style="margin-bottom: 10px;">
+    <section class="card">
+      <h2 class="card-title">Căn cứ pháp lý &amp; Văn bản gốc</h2>
+      <ul class="legal-list">
         <li><strong>Nghị quyết 198/2025/QH15</strong>: Bãi bỏ thuế khoán và chấm dứt thu lệ phí môn bài đối với hộ kinh doanh từ 01/01/2026 — <a href="https://luatvietnam.vn/doanh-nghiep/nghi-quyet-198-2025-qh15-cua-quoc-hoi-ve-mot-so-co-che-chinh-sach-dac-biet-phat-trien-kinh-te-tu-nhan-400419-d1.html" target="_blank" rel="noopener noreferrer">Xem văn bản ↗</a></li>
         <li><strong>Nghị định 68/2026/NĐ-CP</strong>: Khung chính sách thuế và quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh — <a href="https://vanban.chinhphu.vn/?pageid=27160&docid=217111" target="_blank" rel="noopener noreferrer">Xem văn bản ↗</a></li>
         <li><strong>Nghị định 141/2026/NĐ-CP</strong>: Nâng ngưỡng doanh thu không phải chịu thuế GTGT, TNCN và ngưỡng bắt buộc sử dụng hóa đơn điện tử lên 1 tỷ đồng/năm — <a href="https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm" target="_blank" rel="noopener noreferrer">Xem văn bản ↗</a></li>
         <li><strong>Thông tư 152/2025/TT-BTC</strong>: Hướng dẫn chế độ sổ sách kế toán cho hộ kinh doanh, cá nhân kinh doanh — <a href="https://vanban.chinhphu.vn/?pageid=27160&docid=216533" target="_blank" rel="noopener noreferrer">Xem văn bản ↗</a></li>
       </ul>
-      <div style="border-top: 1px solid #e2e8f0; padding-top: 10px; font-style: italic; font-size: 13px; color: #64748b;">
-        <strong>Lưu ý:</strong> Nội dung chỉ tổng hợp tham khảo từ các văn bản nêu trên. Vui lòng bấm vào đường dẫn văn bản gốc hoặc liên hệ cơ quan thuế quản lý trực tiếp để đối chiếu chi tiết từng điều khoản khi áp dụng.
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Công cụ &amp; Hướng dẫn liên quan</h2>
+      <div class="legal-grid">
+        <a href="./" class="legal-card">
+          <div>
+            <div class="legal-code">Máy Tính Thuế HKD Đầy Đủ 2026–2027</div>
+            <div class="legal-desc">Kiểm tra nghĩa vụ HĐĐT, tính thuế GTGT, TNCN và so sánh 2 phương án.</div>
+          </div>
+          <span class="legal-link">Mở công cụ →</span>
+        </a>
+        <a href="so-sanh-cach-tinh-thue-hkd-2026.html" class="legal-card">
+          <div>
+            <div class="legal-code">So sánh tính thuế Doanh thu vs Lợi nhuận</div>
+            <div class="legal-desc">Phân tích điều kiện lựa chọn phương pháp tính thuế TNCN năm 2026–2027.</div>
+          </div>
+          <span class="legal-link">Xem hướng dẫn →</span>
+        </a>
+        <a href="thue-shopee-tiktok.html" class="legal-card">
+          <div>
+            <div class="legal-code">Tính Thuế Bán Hàng Shopee, TikTok Shop</div>
+            <div class="legal-desc">Ước tính thuế GTGT, TNCN theo doanh thu và quy định sàn TMĐT khấu trừ tại nguồn.</div>
+          </div>
+          <span class="legal-link">Mở công cụ →</span>
+        </a>
+        <a href="thue-cho-thue-nha.html" class="legal-card">
+          <div>
+            <div class="legal-code">Tính Thuế Cho Thuê Nhà, Tài Sản</div>
+            <div class="legal-desc">Ước tính 5% GTGT và 5% TNCN theo doanh thu năm dương lịch và ngưỡng 1 tỷ đồng.</div>
+          </div>
+          <span class="legal-link">Mở công cụ →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>Miễn trừ trách nhiệm pháp lý:</strong> Nội dung chỉ tổng hợp tham khảo từ các văn bản nêu trên. Vui lòng bấm vào đường dẫn văn bản gốc hoặc liên hệ cơ quan thuế quản lý trực tiếp để đối chiếu chi tiết từng điều khoản khi áp dụng.
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Máy Tính Thuế Hộ Kinh Doanh.</span>
+        <span>Thông tin tham khảo dựa trên văn bản pháp luật hiện hành.</span>
       </div>
     </div>
-  </div>
+  </footer>
 </body>
 </html>
