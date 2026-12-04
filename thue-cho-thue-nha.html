@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tính Thuế Cho Thuê Nhà, Mặt Bằng, Tài Sản 2026 Miễn Phí</title>
-  <meta name="description" content="Công cụ ước tính thuế GTGT (5%) và thuế TNCN (5%) cho cá nhân cho thuê nhà, mặt bằng, kho bãi năm 2026. Cập nhật ngưỡng doanh thu 200 triệu/năm theo Luật Thuế GTGT 48/2024/QH15." />
+  <meta name="description" content="Công cụ ước tính thuế GTGT (5%) và thuế TNCN (5%) cho cá nhân cho thuê nhà, mặt bằng, kho bãi năm 2026. Cập nhật ngưỡng doanh thu 1 tỷ đồng/năm theo Nghị định 141/2026/NĐ-CP." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ongmat94.github.io/tinhthuehkd/thue-cho-thue-nha.html" />
 
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:url" content="https://ongmat94.github.io/tinhthuehkd/thue-cho-thue-nha.html" />
   <meta property="og:title" content="Tính Thuế Cho Thuê Nhà, Mặt Bằng 2026 Miễn Phí" />
-  <meta property="og:description" content="Nhập tiền thuê hàng tháng và số tháng cho thuê trong năm dương lịch để tính ngay thuế GTGT 5% và thuế TNCN 5%." />
+  <meta property="og:description" content="Nhập tiền thuê hàng tháng và số tháng cho thuê trong năm dương lịch để tính ngay thuế GTGT 5% và thuế TNCN 5% theo ngưỡng 1 tỷ đồng/năm." />
 
   <style>
     :root { --primary: #0f766e; --bg: #f5f7fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
@@ -67,7 +67,7 @@
       <div class="row">
         <div class="form-group">
           <label for="rent">Tiền cho thuê / tháng (VNĐ)</label>
-          <input type="text" id="rent" placeholder="Ví dụ: 20,000,000" inputmode="numeric" />
+          <input type="text" id="rent" placeholder="Ví dụ: 90,000,000" inputmode="numeric" />
         </div>
         <div class="form-group">
           <label for="months">Số tháng cho thuê trong năm</label>
@@ -111,7 +111,7 @@
       <h2>Câu hỏi nhanh về thuế cho thuê tài sản</h2>
       <div class="faq-item">
         <strong>1. Doanh thu cho thuê nhà bao nhiêu thì không phải nộp thuế?</strong>
-        Theo Khoản 25 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15 (áp dụng từ 01/01/2026), hàng hóa, dịch vụ của hộ, cá nhân sản xuất, kinh doanh có mức doanh thu hằng năm từ 200 triệu đồng trở xuống thuộc đối tượng không chịu thuế.
+        Theo Nghị định 141/2026/NĐ-CP (hiệu lực từ 01/01/2026, sửa đổi Nghị định 68/2026/NĐ-CP), hộ và cá nhân kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT và thuế TNCN (chỉ thực hiện thông báo doanh thu thực tế với cơ quan thuế).
       </div>
       <div class="faq-item">
         <strong>2. Cho thuê không đủ 12 tháng trong năm thì tính ngưỡng doanh thu thế nào?</strong>
@@ -122,7 +122,7 @@
     <div class="card" style="background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13px; color: #4b5563;">
       <h2 style="font-size: 15px; color: #111827; margin-bottom: 10px;">Căn cứ pháp lý</h2>
       <ul style="padding-left: 18px; margin: 0 0 12px;">
-        <li style="margin-bottom: 6px;"><strong>Khoản 25 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15</strong> (áp dụng từ ngày 01/01/2026): Đối tượng không chịu thuế bao gồm <em>"Hàng hóa, dịch vụ của hộ, cá nhân sản xuất, kinh doanh có mức doanh thu hằng năm từ 200 triệu đồng trở xuống"</em>.</li>
+        <li style="margin-bottom: 6px;"><strong>Nghị định 141/2026/NĐ-CP</strong> (ban hành ngày 29/04/2026, hiệu lực từ 01/01/2026, sửa đổi Nghị định 68/2026/NĐ-CP): Quy định ngưỡng doanh thu không phải nộp thuế GTGT và thuế TNCN của hộ, cá nhân kinh doanh là <strong>1 tỷ đồng/năm</strong>.</li>
         <li style="margin-bottom: 6px;"><strong>Điều 9 và Phụ lục I Thông tư số 40/2021/TT-BTC</strong>: Quy định phương pháp tính thuế đối với cá nhân cho thuê tài sản (gồm cho thuê nhà, mặt bằng, cửa hàng, nhà xưởng, kho bãi không bao gồm dịch vụ lưu trú) áp dụng tỷ lệ <strong>5% thuế GTGT</strong> và <strong>5% thuế TNCN</strong> trên doanh thu.</li>
       </ul>
       <div style="border-top: 1px solid #e5e7eb; padding-top: 10px; font-style: italic; color: #6b7280;">
@@ -150,13 +150,13 @@
       document.getElementById('yearlyRev').innerText = fmt(yearly);
 
       const badge = document.getElementById('statusBadge');
-      if (yearly <= 200000000) {
-        badge.innerHTML = '<span class="badge badge-free">✓ Doanh thu năm từ 200 triệu trở xuống — Không phải nộp thuế</span>';
+      if (yearly <= 1000000000) {
+        badge.innerHTML = '<span class="badge badge-free">✓ Doanh thu năm từ 1 tỷ trở xuống — Không phải nộp thuế</span>';
         document.getElementById('vatVal').innerText = '0 đ';
         document.getElementById('pitVal').innerText = '0 đ';
         document.getElementById('totalTax').innerText = '0 đ';
       } else {
-        badge.innerHTML = '<span class="badge badge-tax">! Doanh thu năm trên 200 triệu — Thuộc diện nộp thuế</span>';
+        badge.innerHTML = '<span class="badge badge-tax">! Doanh thu năm trên 1 tỷ — Thuộc diện nộp thuế</span>';
         const vat = yearly * 0.05;
         const pit = yearly * 0.05;
         document.getElementById('vatVal').innerText = fmt(vat);
