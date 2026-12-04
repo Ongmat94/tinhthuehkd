@@ -13,7 +13,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tính Thuế Bán Hàng Shopee, TikTok Shop, Online 2026 Miễn Phí</title>
-  <meta name="description" content="Công cụ tính thuế bán hàng online trên Shopee, TikTok Shop, Lazada, Facebook 2026. Cập nhật ngưỡng miễn thuế 200 triệu/năm, tỷ lệ 1.5% hàng hóa và 7% dịch vụ/Affiliate." />
+  <meta name="description" content="Công cụ tính thuế bán hàng online trên Shopee, TikTok Shop, Lazada, Facebook 2026. Cập nhật ngưỡng 1 tỷ đồng/năm theo Nghị định 141/2026/NĐ-CP và quy định sàn TMĐT khấu trừ thay theo Nghị định 252/2026/NĐ-CP." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ongmat94.github.io/tinhthuehkd/thue-shopee-tiktok.html" />
 
@@ -21,7 +21,7 @@
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:url" content="https://ongmat94.github.io/tinhthuehkd/thue-shopee-tiktok.html" />
   <meta property="og:title" content="Tính Thuế Bán Hàng Shopee, TikTok Shop, Online 2026" />
-  <meta property="og:description" content="Nhập doanh thu tháng/năm để ước tính ngay thuế GTGT, TNCN khi bán hàng trên sàn TMĐT và Facebook theo quy định 2026." />
+  <meta property="og:description" content="Ước tính nhanh thuế GTGT, TNCN khi bán hàng trên sàn TMĐT theo Nghị định 141/2026/NĐ-CP và Nghị định 252/2026/NĐ-CP." />
 
   <style>
     :root { --primary: #ee4d2d; --bg: #f5f7fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; }
@@ -43,12 +43,15 @@
     .btn:hover { opacity: 0.92; }
     .result-box { display: none; margin-top: 20px; padding: 18px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; }
     .res-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #fdba74; font-size: 15px; }
-    .res-item:last-child { border-bottom: none; font-weight: 700; font-size: 18px; color: #c2410c; }
+    .res-item:last-of-type { border-bottom: none; font-weight: 700; font-size: 18px; color: #c2410c; }
+    .note-box { margin-top: 12px; padding: 10px 12px; background: #ffffff; border-left: 3px solid #ea580c; font-size: 13px; color: #374151; }
     .badge { display: inline-block; padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
     .badge-free { background: #dcfce7; color: #166534; }
     .badge-tax { background: #fee2e2; color: #991b1b; }
     .cta-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 16px; text-align: center; }
-    .cta-btn { display: inline-block; margin-top: 10px; background: #2563eb; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .cta-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .cta-btn { display: inline-block; background: #2563eb; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .cta-btn-alt { background: #ffffff; color: #0f766e; border: 1px solid #99f6e4; }
     h2 { font-size: 18px; margin-top: 0; }
     .faq-item { margin-bottom: 12px; font-size: 14px; }
     .faq-item strong { display: block; color: #111827; }
@@ -60,13 +63,13 @@
 
     <div class="card">
       <h1>Tính Thuế Bán Hàng Shopee, TikTok Shop 2026</h1>
-      <p class="subtitle">Ước tính nhanh thuế GTGT & TNCN cho chủ shop bán hàng online, cập nhật ngưỡng miễn thuế 200 triệu/năm.</p>
+      <p class="subtitle">Ước tính nhanh thuế GTGT & TNCN theo tỷ lệ % trên doanh thu, cập nhật ngưỡng 1 tỷ đồng/năm và quy định sàn TMĐT khấu trừ thay.</p>
 
       <div class="form-group">
-        <label for="type">Hình thức kinh doanh online</label>
+        <label for="type">Nhóm ngành nghề kinh doanh</label>
         <select id="type">
-          <option value="goods">Bán hàng hóa (Shopee, TikTok Shop, Facebook...) — 1.5%</option>
-          <option value="service">Dịch vụ / Booking / Tiếp thị liên kết (Affiliate) — 7%</option>
+          <option value="goods">Phân phối, cung cấp hàng hóa (1% GTGT + 0,5% TNCN = 1,5%)</option>
+          <option value="service">Dịch vụ, xây dựng không bao thầu NVL (5% GTGT + 2% TNCN = 7%)</option>
         </select>
       </div>
 
@@ -80,7 +83,7 @@
         </div>
         <div class="form-group">
           <label for="revenue">Doanh thu (VNĐ)</label>
-          <input type="text" id="revenue" placeholder="Ví dụ: 50,000,000" inputmode="numeric" />
+          <input type="text" id="revenue" placeholder="Ví dụ: 100,000,000" inputmode="numeric" />
         </div>
       </div>
 
@@ -91,43 +94,44 @@
         <div class="res-item"><span>Doanh thu quy đổi 1 năm:</span><span id="yearlyRev">0 đ</span></div>
         <div class="res-item"><span>Thuế GTGT (<span id="vatRate">1</span>%):</span><span id="vatVal">0 đ</span></div>
         <div class="res-item"><span>Thuế TNCN (<span id="pitRate">0.5</span>%):</span><span id="pitVal">0 đ</span></div>
-        <div class="res-item"><span id="totalLabel">Tổng thuế phải nộp:</span><span id="totalTax">0 đ</span></div>
+        <div class="res-item"><span id="totalLabel">Tổng thuế ước tính:</span><span id="totalTax">0 đ</span></div>
+        <div id="methodNote" class="note-box"></div>
       </div>
     </div>
 
     <div class="card cta-box">
-      <strong>Bạn kinh doanh nhiều ngành hoặc muốn so sánh cách tính theo Lợi nhuận?</strong>
-      <div style="font-size: 14px; color: #4b5563; margin-top: 4px;">Dùng công cụ đầy đủ để kiểm tra ngưỡng hóa đơn điện tử và tối ưu thuế Hộ kinh doanh.</div>
-      <a href="./" class="cta-btn">Mở Máy Tính Thuế HKD Đầy Đủ →</a>
+      <strong>Bạn muốn so sánh phương pháp tính theo Lợi nhuận (Doanh thu − Chi phí)?</strong>
+      <div class="cta-links">
+        <a href="./" class="cta-btn">Mở Máy Tính Thuế HKD Đầy Đủ →</a>
+        <a href="thue-cho-thue-nha.html" class="cta-btn cta-btn-alt">🏠 Thuế Cho Thuê Nhà 2026 →</a>
+      </div>
     </div>
 
     <div class="card">
       <h2>Câu hỏi nhanh về thuế bán hàng Online 2026</h2>
       <div class="faq-item">
-        <strong>1. Doanh thu bao nhiêu thì phải đóng thuế bán hàng online?</strong>
-        Từ 01/01/2026, cá nhân và hộ kinh doanh có tổng doanh thu từ 200 triệu đồng/năm trở xuống thuộc diện không phải nộp thuế GTGT và TNCN.
+        <strong>1. Doanh thu bao nhiêu thì phải nộp thuế?</strong>
+        Theo Nghị định 141/2026/NĐ-CP (hiệu lực từ 01/01/2026), hộ, cá nhân kinh doanh có doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT và thuế TNCN (chỉ thông báo doanh thu thực tế với cơ quan thuế).
       </div>
       <div class="faq-item">
-        <strong>2. Tỷ lệ thuế bán hàng trên Shopee, TikTok Shop là bao nhiêu?</strong>
-        Hoạt động bán lẻ hàng hóa áp dụng 1% thuế GTGT và 0.5% thuế TNCN (tổng 1.5% trên doanh thu).
+        <strong>2. Sàn TMĐT khấu trừ thuế có trừ chi phí không?</strong>
+        Không. Theo Điều 43 và Điều 44 Nghị định 252/2026/NĐ-CP (hiệu lực từ 01/07/2026), sàn TMĐT có chức năng đặt hàng trực tuyến và thanh toán thực hiện khấu trừ thuế GTGT và thuế TNCN theo tỷ lệ % trực tiếp trên doanh thu của mỗi giao dịch.
       </div>
       <div class="faq-item">
-        <strong>3. Doanh thu tính thuế có trừ phí sàn không?</strong>
-        Theo quy định thuế hiện hành, doanh thu tính thuế là toàn bộ tiền bán hàng hóa, dịch vụ (bao gồm cả trợ giá, phụ thu nếu có), không trừ các khoản phí sàn hay chi phí quảng cáo.
-      <div class="card" style="background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13px; color: #4b5563;">
+        <strong>3. Khi nào được tính thuế TNCN theo lợi nhuận (có trừ chi phí)?</strong>
+        Khi hộ, cá nhân kinh doanh tự kê khai/quyết toán: nếu doanh thu từ trên 1 tỷ đến 3 tỷ đồng/năm được lựa chọn tính thuế TNCN theo tỷ lệ % trên doanh thu hoặc theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý); nếu doanh thu trên 3 tỷ đồng/năm bắt buộc tính thuế TNCN theo thu nhập tính thuế. Riêng thuế GTGT luôn tính theo tỷ lệ % trên doanh thu.
+      </div>
+    </div>
+
+    <div class="card" style="background: #f9fafb; border: 1px solid #e5e7eb; font-size: 13px; color: #4b5563;">
       <h2 style="font-size: 15px; color: #111827; margin-bottom: 10px;">Căn cứ pháp lý</h2>
       <ul style="padding-left: 18px; margin: 0 0 12px;">
-        <li style="margin-bottom: 6px;"><strong>Khoản 25 Điều 5 Luật Thuế giá trị gia tăng số 48/2024/QH15</strong> (áp dụng từ ngày 01/01/2026): Đối tượng không chịu thuế bao gồm <em>"Hàng hóa, dịch vụ của hộ, cá nhân sản xuất, kinh doanh có mức doanh thu hằng năm từ 200 triệu đồng trở xuống"</em>.</li>
-        <li style="margin-bottom: 6px;"><strong>Điều 10 và Phụ lục I Thông tư số 40/2021/TT-BTC</strong>: Quy định tỷ lệ % tính thuế GTGT và thuế TNCN trên doanh thu theo nhóm ngành nghề:
-          <br />– <em>Phân phối, cung cấp hàng hóa</em>: 1% thuế GTGT, 0,5% thuế TNCN.
-          <br />– <em>Dịch vụ, xây dựng không bao thầu nguyên vật liệu</em>: 5% thuế GTGT, 2% thuế TNCN.
-        </li>
-        <li style="margin-bottom: 6px;"><strong>Khoản 5 Điều 6 Luật số 56/2024/QH15</strong> (bổ sung Khoản 4a Điều 42 Luật Quản lý thuế) và <strong>Điều 5 Nghị định 117/2025/NĐ-CP</strong>: Quy định về việc sàn thương mại điện tử có chức năng thanh toán thực hiện khấu trừ, nộp thuế thay cho hộ, cá nhân kinh doanh đối với mỗi giao dịch phát sinh doanh thu trên nền tảng.</li>
+        <li style="margin-bottom: 6px;"><strong>Nghị định 141/2026/NĐ-CP</strong> (ban hành ngày 29/04/2026, hiệu lực từ 01/01/2026, sửa đổi Nghị định 68/2026/NĐ-CP): Quy định ngưỡng doanh thu không phải nộp thuế GTGT, thuế TNCN và ngưỡng bắt buộc sử dụng hóa đơn điện tử là <strong>1 tỷ đồng/năm</strong>.</li>
+        <li style="margin-bottom: 6px;"><strong>Khoản 2 Điều 12 Luật Thuế giá trị gia tăng số 48/2024/QH15</strong> và <strong>Phụ lục I Thông tư 40/2021/TT-BTC</strong>: Quy định tỷ lệ % tính thuế GTGT và TNCN trên doanh thu theo nhóm ngành nghề (Phân phối, cung cấp hàng hóa: 1% GTGT, 0,5% TNCN; Dịch vụ, xây dựng không bao thầu nguyên vật liệu: 5% GTGT, 2% TNCN).</li>
+        <li style="margin-bottom: 6px;"><strong>Điều 43 và Điều 44 Nghị định 252/2026/NĐ-CP</strong> (ban hành ngày 30/06/2026, hiệu lực từ 01/07/2026, thay thế Nghị định 117/2025/NĐ-CP): Quy định sàn thương mại điện tử có chức năng đặt hàng trực tuyến và chức năng thanh toán thực hiện khấu trừ, nộp thuế thay thuế GTGT và thuế TNCN theo tỷ lệ % trên doanh thu của mỗi giao dịch.</li>
       </ul>
       <div style="border-top: 1px solid #e5e7eb; padding-top: 10px; font-style: italic; color: #6b7280;">
         <strong>Lưu ý:</strong> Công cụ chỉ mang tính chất ước tính tham khảo dựa trên các văn bản nêu trên. Người nộp thuế vui lòng đối chiếu trực tiếp với văn bản pháp luật hiện hành hoặc cơ quan thuế quản lý trực tiếp khi kê khai thực tế.
-      </div>
-    </div>
       </div>
     </div>
   </div>
@@ -157,18 +161,27 @@
       document.getElementById('yearlyRev').innerText = fmt(yearly);
 
       const badge = document.getElementById('statusBadge');
-      if (yearly <= 200000000) {
-        badge.innerHTML = '<span class="badge badge-free">✓ Dưới ngưỡng 200 triệu/năm — Được miễn thuế</span>';
+      const note = document.getElementById('methodNote');
+
+      if (yearly <= 1000000000) {
+        badge.innerHTML = '<span class="badge badge-free">✓ Từ 1 tỷ/năm trở xuống — Không phải nộp thuế GTGT & TNCN</span>';
         document.getElementById('vatVal').innerText = '0 đ';
         document.getElementById('pitVal').innerText = '0 đ';
         document.getElementById('totalTax').innerText = '0 đ';
+        note.innerHTML = 'Lưu ý: Theo Nghị định 141/2026/NĐ-CP, doanh thu từ 1 tỷ đồng/năm trở xuống không phải nộp thuế GTGT, TNCN (chỉ thông báo doanh thu thực tế với cơ quan thuế). Trường hợp sàn TMĐT đã khấu trừ thuế theo giao dịch, người nộp thuế thực hiện thủ tục hoàn/quyết toán theo quy định.';
       } else {
-        badge.innerHTML = '<span class="badge badge-tax">! Vượt ngưỡng 200 triệu/năm — Thuộc diện nộp thuế</span>';
+        badge.innerHTML = '<span class="badge badge-tax">! Vượt ngưỡng 1 tỷ/năm — Thuộc diện nộp thuế</span>';
         const vat = raw * vatR;
         const pit = raw * pitR;
         document.getElementById('vatVal').innerText = fmt(vat);
         document.getElementById('pitVal').innerText = fmt(pit);
         document.getElementById('totalTax').innerText = fmt(vat + pit);
+
+        if (yearly <= 3000000000) {
+          note.innerHTML = '<strong>Phương pháp tính (Doanh thu trên 1 tỷ – 3 tỷ/năm):</strong> Số liệu trên tính theo tỷ lệ % trên doanh thu (áp dụng khi sàn khấu trừ thay). Khi tự kê khai, bạn được chọn tính thuế TNCN theo % doanh thu hoặc theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
+        } else {
+          note.innerHTML = '<strong>Phương pháp tính (Doanh thu trên 3 tỷ/năm):</strong> Số liệu trên là mức khấu trừ tạm tính theo tỷ lệ % trên doanh thu. Khi tự kê khai/quyết toán, doanh thu trên 3 tỷ/năm bắt buộc tính thuế TNCN theo thu nhập tính thuế (Doanh thu − Chi phí hợp lý).';
+        }
       }
 
       document.getElementById('totalLabel').innerText = period === 'month' ? 'Tổng thuế ước tính / tháng:' : 'Tổng thuế ước tính / năm:';
