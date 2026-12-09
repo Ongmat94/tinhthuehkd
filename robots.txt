@@ -1,3 +1,7 @@
+# Lưu ý: trang chạy ở ongmat94.github.io/tinhthuehkd/ nên máy tìm kiếm KHÔNG đọc file này
+# (chúng chỉ đọc robots.txt ở gốc tên miền). Sửa file này không chặn hay mở được Google.
+# File được giữ để có tác dụng ngay nếu sau này dùng tên miền riêng.
+# Sitemap đã khai báo trực tiếp trong Google Search Console.
 User-agent: *
 Allow: /
 Sitemap: https://ongmat94.github.io/tinhthuehkd/sitemap.xml

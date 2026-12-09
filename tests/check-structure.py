@@ -49,6 +49,17 @@ for f in REQUIRED:
     if not (ROOT / f).is_file():
         err(f, 'thiếu file bắt buộc (project-rules/01-folder-structure.md)')
 
+# Chỉ dẫn cho trợ lý AI chỉ có một nguồn: AGENTS.md. CLAUDE.md chỉ trỏ sang (project-rules/01-folder-structure.md)
+if (ROOT / 'CLAUDE.md').is_file():
+    claude_lines = [l.strip() for l in re.sub(r'<!--.*?-->', '', read(ROOT / 'CLAUDE.md'), flags=re.S).splitlines() if l.strip()]
+    if claude_lines != ['@AGENTS.md']:
+        err('CLAUDE.md', 'chỉ được chứa dòng "@AGENTS.md"; viết chỉ dẫn vào AGENTS.md')
+
+# CSS riêng của 1 trang nằm trong assets/css/pages/ (project-rules/01-folder-structure.md)
+for p in (ROOT / 'assets/css').glob('*.css'):
+    if p.name not in ('tokens.css', 'base.css'):
+        err(rel(p), 'CSS riêng của trang phải đặt trong assets/css/pages/<page-name>.css')
+
 # File SVG phải là XML hợp lệ, nếu không trình duyệt sẽ không hiển thị (project-rules/02-ui-design.md)
 for p in (ROOT / 'assets').rglob('*.svg'):
     try:
