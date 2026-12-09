@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TinhThueHKD">
+  <!-- Màu lấy theo assets/css/tokens.css: c-hero-to, c-hero-from, c-on-dark, c-accent -->
+  <defs>
+    <linearGradient id="tt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20644d"/>
+      <stop offset="1" stop-color="#163e33"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tt-bg)"/>
+  <!-- Mái hiên cửa hàng: hộ kinh doanh -->
+  <path d="M13 18a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v6a4.75 4.75 0 0 1-9.5 0a4.75 4.75 0 0 1-9.5 0a4.75 4.75 0 0 1-9.5 0a4.75 4.75 0 0 1-9.5 0Z" fill="#ffffff"/>
+  <path d="M22.5 14h9.5v10a4.75 4.75 0 0 1-9.5 0ZM41.5 14H47a4 4 0 0 1 4 4v6a4.75 4.75 0 0 1-9.5 0Z" fill="#d3eeb7"/>
+  <!-- Dấu phần trăm: thuế -->
+  <g fill="#d3eeb7">
+    <circle cx="23.5" cy="37" r="4.5"/>
+    <circle cx="40.5" cy="49" r="4.5"/>
+  </g>
+  <path d="M42 33 22 53" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

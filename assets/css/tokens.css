@@ -1,0 +1,67 @@
+/* =========================================================================
+   DESIGN TOKENS — NGUỒN MÀU DUY NHẤT CỦA DỰ ÁN
+   Bảng màu đồng bộ với giao diện TroCapJP (xanh rừng + nền kem).
+   Luật: mọi mã màu (#hex, rgb, rgba) CHỈ được khai báo trong file này.
+   Xem project-rules/02-ui-design.md trước khi thêm hoặc sửa token.
+   ========================================================================= */
+:root {
+  /* ---- Thương hiệu ---- */
+  --c-brand: #047857;          /* logo, nút chính, link */
+  --c-brand-strong: #0f5c44;   /* hover, link đang chọn */
+  --c-brand-soft: #d1f0e2;     /* nền pill, nhãn nhạt */
+  --c-brand-tint: #ecfdf5;     /* nền mục điều hướng đang chọn */
+
+  /* ---- Khối hero & nền tối ---- */
+  --c-hero-from: #163e33;
+  --c-hero-to: #20644d;
+  --c-accent: #d3eeb7;         /* dòng chữ nhỏ phía trên tiêu đề, số nổi bật trên nền tối */
+  --c-on-dark: #ffffff;
+  --c-on-dark-muted: #def4ec;
+  --c-on-dark-subtle: #a9c7bb;
+  --c-on-dark-overlay: rgba(255, 255, 255, 0.06);
+  --c-on-dark-border: rgba(255, 255, 255, 0.14);
+
+  /* ---- Nền & chữ ---- */
+  --c-bg: #f7f6ee;             /* nền trang (kem) */
+  --c-surface: #fffefa;        /* thẻ, thanh điều hướng */
+  --c-surface-alt: #f3f2ea;    /* ô phụ bên trong thẻ */
+  --c-border: #e3e6dd;
+  --c-border-strong: #cad9d2;
+  --c-ink: #143a2f;            /* tiêu đề */
+  --c-text: #24423a;           /* chữ thường */
+  --c-text-nav: #2a5341;       /* chữ menu */
+  --c-text-muted: #5d6f68;
+  --c-text-subtle: #8a9a93;
+
+  /* ---- Trạng thái ---- */
+  --c-success: #047857;
+  --c-success-soft: #d1f0e2;
+  --c-warning: #b45309;
+  --c-warning-strong: #92400e;
+  --c-warning-soft: #fef3c7;
+  --c-warning-tint: #fffbeb;
+  --c-warning-border: #fde68a;
+  --c-danger: #be123c;
+  --c-danger-soft: #ffe4e6;
+  --c-danger-tint: #fff1f2;
+  --c-danger-border: #fecdd3;
+
+  /* ---- Hiệu ứng ---- */
+  --focus-ring: 0 0 0 3px rgba(4, 120, 87, 0.18);
+  --shadow-sm: 0 1px 3px rgba(22, 62, 51, 0.06), 0 1px 2px rgba(22, 62, 51, 0.04);
+  --shadow-md: 0 6px 20px rgba(22, 62, 51, 0.10);
+  --shadow-brand: 0 2px 12px rgba(4, 120, 87, 0.14);
+
+  /* ---- Chữ ---- */
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ---- Bo góc & kích thước ---- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-hero: 32px;
+  --container-wide: 1320px;   /* độ rộng tối đa của nội dung trên máy tính */
+  --aside-width: clamp(300px, 28vw, 380px); /* cột phụ bên phải ở trang con */
+}

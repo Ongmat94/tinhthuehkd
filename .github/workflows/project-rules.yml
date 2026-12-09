@@ -1,0 +1,32 @@
+# Kiểm tra luật dự án cho mọi nhánh và mọi pull request.
+# Xem project-rules/06-git-workflow.md để bật "bắt buộc đạt" cho nhánh main.
+name: Kiểm tra luật dự án
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Kiểm tra luật dự án
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cấu trúc, giao diện, SEO (project-rules/01, 02, 05)
+        run: python3 tests/check-structure.py
+
+      - name: Cách tính thuế (project-rules/03)
+        run: node tests/tax-engine.test.js
