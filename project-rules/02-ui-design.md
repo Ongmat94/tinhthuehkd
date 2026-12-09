@@ -38,19 +38,24 @@ Giao diện đồng bộ với bộ nhận diện **TroCapJP**: xanh rừng đ�
 Mọi trang có đúng thứ tự: **thanh menu → khối hero → `<main>` → chân trang**. Lấy khung từ [templates/new-page.html](templates/new-page.html).
 
 - **Thanh menu** (`.site-nav`): giống hệt nhau ở mọi trang, chỉ khác thuộc tính `aria-current="page"` ở mục của trang hiện tại. Thêm trang mới vào menu thì phải sửa menu ở **tất cả** các trang.
-- **Hero** (`.hero`): gồm dòng chữ nhỏ (`.hero__eyebrow`), tiêu đề `h1` (`.hero__title`, năm đặt trong `<span>`), một đoạn mô tả (`.hero__lead`).
+- **Hero** (`.hero`): khung `.container.hero__grid` gồm 2 phần:
+  - `.hero__text`: dòng chữ nhỏ (`.hero__eyebrow`), tiêu đề `h1` (`.hero__title`, năm đặt trong `<span>`), một đoạn mô tả (`.hero__lead`, tối đa 2–3 dòng).
+  - `<dl class="hero__facts">`: **đúng 3** ô "thông tin nhanh" (`.hero-fact`), mỗi ô gồm con số ngắn (`dt.hero-fact__value`, ≤ 14 ký tự, ví dụ `≤ 1 tỷ`, `−30%`) và một câu giải thích (`dd.hero-fact__label`, ≤ 60 ký tự). Con số phải khớp `tax-config.js` và văn bản pháp luật đã dẫn trong trang.
+  - Từ 980px, thẻ thông tin nhanh nằm cột phải, rộng bằng cột phụ `.page-aside` bên dưới để hai mép thẳng hàng. Dưới 980px thẻ nằm dưới phần chữ.
 - **Chân trang:** luôn có hộp miễn trừ trách nhiệm (`.disclaimer-box`).
 
 ## Bố cục màn hình rộng
 
 Mọi khối (menu, hero, nội dung, chân trang) dùng chung `.container`: rộng tối đa `--container-wide` (1320px), lề 16px trên điện thoại, 24px từ 960px, 32px từ 1280px. Nhờ vậy mép trái và mép phải của logo, tiêu đề và nội dung luôn thẳng hàng.
 
+**Không đặt nội dung dài vào một cột của lưới 2 cột** khi cột kia ngắn: nội dung có độ dài thay đổi theo dữ liệu (danh sách bước tính, cảnh báo) phải đặt dưới lưới, rộng hết khung, để không để lại khoảng trống lớn.
+
 **Cấm** giới hạn độ rộng riêng cho từng khối bên trong (ví dụ `max-width: 820px` cho thẻ), vì sẽ làm nội dung lệch trái so với menu. Muốn dòng chữ không quá dài thì dùng lưới 2 cột như dưới đây.
 
-| Trang | Bố cục |
+| Khối | Bố cục |
 | --- | --- |
 | Trang con (hướng dẫn, công cụ nhỏ) | `<div class="page-grid">` gồm `<div class="page-main">` (nội dung, công cụ, hỏi đáp) và `<aside class="page-aside">` (Căn cứ pháp lý, Công cụ & Hướng dẫn liên quan). Từ 980px chia 2 cột, cột phụ rộng `--aside-width` (300–380px). |
-| Trang chủ | `.calc-grid` (nhập liệu / kết quả), `.split-grid` (hỏi đáp / công cụ liên quan, tỉ lệ 7:5 từ 980px), bảng tra cứu rộng hết khung, danh sách văn bản `.legal-grid--4` (4 cột từ 1100px). |
+| Trang chủ | `.calc-grid`: nhập liệu bên trái, mỗi ngành nghề là một dòng gọn 2 hàng (`.industry-row`: số thứ tự, chọn ngành, nút ×; doanh thu, thuế suất). Bên phải là kết quả tóm tắt (KPI, phân nhóm, so sánh 2 phương án). Bên dưới kết quả là 2 hộp cảnh báo `.info-callout-grid`. Từ 960px, khung "1. Thông tin kinh doanh" (`.calc-input`) **luôn cao đúng bằng cột kết quả**: `contain: size` để chiều cao không tính theo nội dung, khung giãn hết hàng lưới, danh sách ngành nghề (`.form-group--rows > .industry-rows`) co vào chỗ còn lại và cuộn bên trong; nhãn cạnh danh sách đổi thành "N ngành · cuộn để xem" khi đang cuộn. **Không** đặt chiều cao khung bằng số px cố định. Diễn giải từng bước `<ol class="breakdown-list">` (dài ngắn theo số ngành) đặt **dưới** lưới, rộng hết khung, 2 cột từ 980px, các bước được đánh số. Tiếp theo: `.split-grid` (hỏi đáp / công cụ liên quan, tỉ lệ 7:5 từ 980px), bảng tra cứu rộng hết khung, danh sách văn bản `.legal-grid--4` (4 cột từ 1100px). |
 
 Kiểm tra mỗi thay đổi giao diện ở 4 khổ: **375px** (điện thoại), **768px** (máy tính bảng), **1440px** và **1920px** (máy tính). Ở mọi khổ: không tràn ngang, mép nội dung thẳng hàng với menu.
 

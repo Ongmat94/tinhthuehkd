@@ -105,6 +105,14 @@
       this.renderStatic();
       this.bindEvents();
       this.applyPreset(this.getPreset(pageContent.defaultPresetId));
+
+      let frame = 0;
+      const rebalance = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => this.updateRowsHint());
+      };
+      window.addEventListener('resize', rebalance);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebalance);
     },
 
     getPreset(id) {
@@ -135,6 +143,18 @@
       this.groupTag = document.getElementById('groupTag');
       this.comparisonGrid = document.getElementById('comparisonGrid');
       this.breakdownList = document.getElementById('breakdownList');
+
+      this.rowsCountPill = document.getElementById('rowsCountPill');
+    },
+
+    /** Nhãn cạnh danh sách ngành nghề: báo khi danh sách đang phải cuộn (khung cao bằng cột kết quả). */
+    updateRowsHint() {
+      const n = this.state.rows.length;
+      const list = this.industryRowsEl;
+      const scrolling = list.scrollHeight > list.clientHeight + 1;
+      this.rowsCountPill.textContent = n < 2
+        ? 'Hỗ trợ đa ngành'
+        : n + ' ngành' + (scrolling ? ' · cuộn để xem' : '');
     },
 
     renderStatic() {
@@ -194,6 +214,7 @@
         this.state.rows.push({ industryId: 'goods', revenue: pageContent.newRowRevenue });
         this.syncExpenseWithRevenue();
         this.renderRows();
+        this.industryRowsEl.scrollTop = this.industryRowsEl.scrollHeight; // cuộn tới ngành vừa thêm
         this.syncExpenseUI();
         this.renderResult();
       });
@@ -269,32 +290,38 @@
         '<option value="' + ind.id + '"' + (ind.id === selectedId ? ' selected' : '') + '>' + ind.shortName + '</option>'
       ).join('');
 
+      const pct = rate => (rate * 100).toLocaleString('vi-VN') + '%';
+
+      const keepScroll = this.industryRowsEl.scrollTop;
       this.industryRowsEl.innerHTML = this.state.rows.map((row, idx) => {
         const ind = taxEngine.getIndustry(row.industryId);
+        const label = 'Ngành nghề #' + (idx + 1);
         return (
           '<div class="industry-row" data-idx="' + idx + '">' +
-            '<div class="row-top">' +
-              '<span class="row-index">Ngành nghề #' + (idx + 1) + '</span>' +
-              (this.state.rows.length > 1
-                ? '<button type="button" class="btn-remove-row" data-remove="' + idx + '">Xóa</button>'
-                : '') +
-            '</div>' +
-            '<select class="select-control row-select" data-idx="' + idx + '" aria-label="Chọn ngành nghề">' +
+            '<span class="row-index" aria-hidden="true">' + (idx + 1) + '</span>' +
+            '<select class="select-control row-select" data-idx="' + idx + '" aria-label="' + label + '">' +
               optionsHtml(row.industryId) +
             '</select>' +
-            '<div class="input-wrapper">' +
-              '<input type="text" class="input-control row-rev-input" data-idx="' + idx + '" inputmode="numeric" value="' + (row.revenue > 0 ? this.formatNum(row.revenue) : '') + '" placeholder="Nhập doanh thu năm..." />' +
-              '<span class="input-suffix">VNĐ</span>' +
-            '</div>' +
-            '<div class="row-meta">' +
-              '<span class="pill ' + (ind.vat === 0 ? 'pill-neutral' : 'pill-brand') + '">GTGT: ' + (ind.vat === 0 ? '0% (Miễn)' : (ind.vat * 100).toFixed(1) + '%') + '</span>' +
-              '<span class="pill pill-success">TNCN: ' + (ind.pit * 100).toFixed(1) + '%</span>' +
-              (ind.isRealEstate ? '<span class="pill pill-warning">Ngoại lệ BĐS</span>' : '') +
-              (ind.isAgent ? '<span class="pill pill-warning">Khấu trừ tại nguồn</span>' : '') +
+            (this.state.rows.length > 1
+              ? '<button type="button" class="btn-remove-row" data-remove="' + idx + '" aria-label="Xóa ' + label + '" title="Xóa ' + label + '">×</button>'
+              : '') +
+            '<div class="row-amount">' +
+              '<div class="input-wrapper">' +
+                '<input type="text" class="input-control row-rev-input" data-idx="' + idx + '" inputmode="numeric" aria-label="Doanh thu năm của ' + label + '" value="' + (row.revenue > 0 ? this.formatNum(row.revenue) : '') + '" placeholder="Doanh thu năm" />' +
+                '<span class="input-suffix">VNĐ</span>' +
+              '</div>' +
+              '<div class="row-meta">' +
+                '<span class="pill ' + (ind.vat === 0 ? 'pill-neutral' : 'pill-brand') + '">GTGT ' + (ind.vat === 0 ? '0% (Miễn)' : pct(ind.vat)) + '</span>' +
+                '<span class="pill pill-success">TNCN ' + pct(ind.pit) + '</span>' +
+                (ind.isRealEstate ? '<span class="pill pill-warning">Ngoại lệ BĐS</span>' : '') +
+                (ind.isAgent ? '<span class="pill pill-warning">Khấu trừ tại nguồn</span>' : '') +
+              '</div>' +
             '</div>' +
           '</div>'
         );
       }).join('');
+
+      this.industryRowsEl.scrollTop = keepScroll;
 
       this.industryRowsEl.querySelectorAll('.row-select').forEach(sel => {
         sel.addEventListener('change', e => {
@@ -323,7 +350,7 @@
 
       this.industryRowsEl.querySelectorAll('.btn-remove-row').forEach(btn => {
         btn.addEventListener('click', e => {
-          const idx = Number(e.target.dataset.remove);
+          const idx = Number(e.currentTarget.dataset.remove);
           if (this.state.rows.length <= 1) return;
           this.state.activePreset = null;
           this.highlightPreset();
@@ -430,8 +457,8 @@
       }
 
       this.breakdownList.innerHTML = res.breakdown.map(item =>
-        '<div class="breakdown-item">' +
-          '<div>' +
+        '<li class="breakdown-item">' +
+          '<div class="breakdown-body">' +
             '<div class="breakdown-title">' + item.title + '</div>' +
             '<div class="breakdown-formula">' + item.formula + '</div>' +
             '<div class="breakdown-source">Căn cứ: ' + item.source + '</div>' +
@@ -441,8 +468,10 @@
                 (item.amount < 0 ? '-' + taxEngine.formatVND(Math.abs(item.amount)) : taxEngine.formatVND(item.amount)) +
               '</div>'
             : '') +
-        '</div>'
+        '</li>'
       ).join('');
+
+      this.updateRowsHint();
     },
 
     parseNum(str) {

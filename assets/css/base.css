@@ -141,22 +141,82 @@ a:hover { color: var(--c-brand-strong); text-decoration: underline; }
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;
-  max-width: 920px;
+  text-wrap: balance;
 }
 
 .hero__title span { color: var(--c-accent); white-space: nowrap; }
 
 .hero__lead {
   margin-top: 12px;
-  max-width: 760px;
+  max-width: 68ch;
   font-size: 14.5px;
   color: var(--c-on-dark-muted);
+  text-wrap: pretty;
+}
+
+/* Khối hero 2 cột: chữ bên trái, "thông tin nhanh" bên phải.
+   Cột phải rộng đúng bằng cột phụ .page-aside bên dưới để mép thẳng hàng. */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.hero__text { min-width: 0; }
+
+.hero__facts {
+  margin: 0;
+  padding: 4px 18px;
+  background: var(--c-on-dark-overlay);
+  border: 1px solid var(--c-on-dark-border);
+  border-radius: var(--radius-xl);
+}
+
+.hero-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.hero-fact + .hero-fact { border-top: 1px solid var(--c-on-dark-border); }
+
+.hero-fact__value {
+  flex: 0 0 104px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--c-accent);
+  white-space: nowrap;
+}
+
+.hero-fact__label {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--c-on-dark-muted);
+}
+
+@media (min-width: 600px) {
+  .hero__title { font-size: 30px; }
 }
 
 @media (min-width: 960px) {
   .hero { padding: 56px 0 60px; }
-  .hero__title { font-size: 40px; max-width: 1000px; }
-  .hero__lead { font-size: 16px; }
+  .hero__title { font-size: clamp(34px, 1.4vw + 20px, 46px); }
+  .hero__lead { font-size: 16px; margin-top: 16px; }
+}
+
+@media (min-width: 980px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) var(--aside-width); }
+  .hero__facts { padding: 6px 22px; }
+  .hero-fact { flex-direction: column; gap: 2px; padding: 14px 0; }
+  .hero-fact__value { flex-basis: auto; font-size: 24px; }
+}
+
+@media (min-width: 1280px) {
+  .hero__lead { font-size: 17px; }
 }
 
 /* ---------- Bố cục trang ---------- */
