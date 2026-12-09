@@ -1,0 +1,10 @@
+# Cấu hình GitHub Pages (Jekyll).
+# Chỉ dùng để KHÔNG đưa các thư mục nội bộ lên trang web công khai.
+# Trang HTML không có front matter nên Jekyll chép nguyên văn, không xử lý.
+exclude:
+  - project-rules/
+  - tests/
+  - README.md
+  - CLAUDE.md
+  - AGENTS.md
+  - .editorconfig
