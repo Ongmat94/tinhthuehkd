@@ -74,6 +74,16 @@ for p in css_files:
     for v in set(re.findall(r'var\((--[\w-]+)', text)):
         if v not in defined_vars:
             err(rel(p), f'dùng biến {v} chưa khai báo trong tokens.css')
+    # Ngoặc { } phải khớp: thừa/thiếu một dấu là trình duyệt bỏ luôn các quy tắc phía sau
+    depth = 0
+    for i, ch in enumerate(re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text, flags=re.S)):
+        depth += (ch == '{') - (ch == '}')
+        if depth < 0:
+            err(f'{rel(p)}:{text.count(chr(10), 0, i) + 1}', 'thừa dấu "}" — các quy tắc phía sau sẽ bị bỏ qua')
+            break
+    else:
+        if depth:
+            err(rel(p), f'thiếu {depth} dấu "}}" đóng khối')
 
 # ---------------------------------------------------------------- 3. JS
 js_files = [p for p in (ROOT / 'assets/js').rglob('*.js')]
@@ -135,6 +145,27 @@ def check_asset_versions(where, html):
             asset_versions.setdefault(m.group(1), set()).add(where)
 
 
+def check_hero(where, html):
+    """Hero 2 cột: phần chữ + đúng 3 ô thông tin nhanh (project-rules/02-ui-design.md)."""
+    hero = re.search(r'<section class="hero">.*?</section>', html, re.S)
+    if not hero:
+        err(where, 'khối hero phải là <section class="hero">')
+        return
+    h = hero.group(0)
+    if 'class="container hero__grid"' not in h or 'class="hero__text"' not in h:
+        err(where, 'hero phải gồm <div class="container hero__grid"> và <div class="hero__text">')
+    facts = re.search(r'<dl class="hero__facts".*?</dl>', h, re.S)
+    if not facts:
+        err(where, 'hero thiếu thẻ thông tin nhanh <dl class="hero__facts">')
+        return
+    n = len(re.findall(r'class="hero-fact"', facts.group(0)))
+    if n != 3:
+        err(where, f'thẻ thông tin nhanh phải có đúng 3 ô .hero-fact (đang có {n})')
+    for v in re.findall(r'<dt class="hero-fact__value">(.*?)</dt>', facts.group(0)):
+        if len(v) > 14 and '{{' not in v:
+            err(where, f'con số "{v}" trong thông tin nhanh dài quá 14 ký tự')
+
+
 def check_logo(where, html):
     """Logo trên menu và biểu tượng tab (project-rules/02-ui-design.md, mục Logo)."""
     if not re.search(r'<link rel="icon" href="assets/img/logo-mark\.svg[^"]*" type="image/svg\+xml"', html):
@@ -189,6 +220,8 @@ for p in pages:
         err(where, 'mỗi trang phải có đúng 1 thẻ <h1>')
     if 'class="hero"' not in html:
         err(where, 'thiếu khối hero (project-rules/02-ui-design.md)')
+    else:
+        check_hero(where, html)
     if 'class="disclaimer-box"' not in html:
         err(where, 'thiếu hộp miễn trừ trách nhiệm ở chân trang')
     if page_url(name) not in sitemap_locs:
@@ -238,6 +271,7 @@ if tpl.is_file():
     check_inline(rel(tpl), tpl_html)
     check_asset_versions(rel(tpl), tpl_html)
     check_logo(rel(tpl), tpl_html)
+    check_hero(rel(tpl), tpl_html)
     if 'class="page-grid"' not in tpl_html:
         err(rel(tpl), 'file mẫu phải dùng bố cục .page-grid')
 

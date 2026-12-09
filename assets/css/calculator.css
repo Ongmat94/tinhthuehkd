@@ -184,46 +184,102 @@
   width: 100%;
 }
 
+/* Máy tính: khung "1. Thông tin kinh doanh" luôn cao đúng bằng cột kết quả.
+   - contain: size → chiều cao của khung không tính theo nội dung, hàng lưới lấy theo cột kết quả;
+   - khung giãn hết hàng (stretch), danh sách ngành nghề co vào chỗ còn lại và cuộn bên trong.
+   Không đặt chiều cao bằng số px: số ngành hiện được tự đổi theo khổ màn hình. */
+@media (min-width: 960px) {
+  .calc-grid { align-items: stretch; }
+
+  .calc-input {
+    contain: size;
+    contain-intrinsic-block-size: auto 640px;
+    display: flex;
+    flex-direction: column;
+  }
+  .calc-input > * { flex-shrink: 0; }
+
+  .calc-input > .form-group--rows {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group--rows > * { flex-shrink: 0; }
+
+  .form-group--rows > .industry-rows {
+    flex: 0 1 auto;
+    min-height: 120px;            /* luôn thấy trọn ít nhất 1 ngành */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding-right: 4px;
+  }
+
+  .row-amount .input-wrapper { flex-basis: 150px; }
+}
+
+/* Mỗi ngành nghề 2 dòng: [số] [chọn ngành] [×] / [doanh thu] [thuế suất] */
 .industry-row {
   background: var(--c-surface-alt);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
   width: 100%;
   max-width: 100%;
 }
 
-.row-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.row-index {
+  grid-column: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-brand-soft);
+  color: var(--c-brand-strong);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
 }
 
-.row-index {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--c-brand);
-}
+.row-select { grid-column: 2; }
 
 .btn-remove-row {
+  grid-column: 3;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--c-danger-tint);
   color: var(--c-danger);
   border: 1px solid var(--c-danger-border);
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .btn-remove-row:hover {
   background: var(--c-danger-soft);
 }
+
+.row-amount {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.row-amount .input-wrapper { flex: 1 1 180px; width: auto; }
 
 /* Select không bao giờ đẩy tràn khung trên mobile */
 .select-control {
@@ -291,6 +347,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  flex: 0 1 auto;
 }
 
 
@@ -642,29 +699,58 @@ input[type="range"]::-moz-range-thumb {
   gap: 6px;
 }
 
-/* Breakdown List */
+/* Breakdown List: các bước đánh số, 2 cột trên máy tính */
 .breakdown-list {
-  display: flex;
-  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  counter-reset: buoc;
 }
 
 .breakdown-item {
+  counter-increment: buoc;
+  position: relative;
   background: var(--c-surface-alt);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-lg);
-  padding: 12px 14px;
+  padding: 12px 14px 12px 50px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+
+.breakdown-item::before {
+  content: counter(buoc);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-brand-soft);
+  color: var(--c-brand-strong);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+}
+
+.breakdown-body { min-width: 0; }
 
 @media (min-width: 640px) {
   .breakdown-item {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
+}
+
+@media (min-width: 980px) {
+  .breakdown-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .breakdown-title {
@@ -674,8 +760,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .breakdown-formula {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--c-text-muted);
   margin-top: 3px;
   word-break: break-word;
@@ -693,6 +779,7 @@ input[type="range"]::-moz-range-thumb {
   font-weight: 800;
   color: var(--c-ink);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .breakdown-amount.discount {

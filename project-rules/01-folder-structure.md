@@ -82,7 +82,7 @@ tinhthuehkd/
 GitHub Pages cho trình duyệt giữ file CSS/JS khoảng 10 phút. Nếu không đổi phiên bản, người dùng có thể nhận HTML mới nhưng CSS/JS cũ và thấy giao diện vỡ.
 
 - Mọi link tới `assets/…css` và `assets/…js` phải có `?v=<năm.tháng.ngày>`, **giống nhau ở mọi trang** (kể cả file mẫu).
-- Sửa bất kỳ file nào trong `assets/` thì đổi `?v=` ở **tất cả** các trang thành ngày phát hành mới. Ví dụ, chạy từ thư mục gốc (macOS):
+- Sửa bất kỳ file nào trong `assets/` thì đổi `?v=` ở **tất cả** các trang thành ngày phát hành mới. Phát hành lần thứ hai trong cùng một ngày thì thêm hậu tố: `2026.12.09-2`, `2026.12.09-3`… Ví dụ, chạy từ thư mục gốc (macOS):
 
 ```bash
 sed -i '' 's/?v=2026\.12\.09/?v=2026.12.20/g' *.html project-rules/templates/new-page.html
